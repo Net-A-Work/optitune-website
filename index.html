@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OptiTune PC — Honest Windows optimisation</title>
+<meta name="description" content="OptiTune PC tunes Windows the honest way: real temperature monitoring, AI learning, performance boost and reversible, readback-verified controls. No placebo toggles. No fake FPS claims." />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="canonical" href="https://www.optitunepc.co.uk/" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OptiTune PC — Honest Windows optimisation" />
+<meta property="og:description" content="Real temps. AI learning. Real performance boost. Reversible, readback-verified controls. No placebo." />
+<meta property="og:url" content="https://www.optitunepc.co.uk/" />
+<meta property="og:image" content="https://www.optitunepc.co.uk/assets/shots/dashboard.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --black:#000000;
+    --ink:#f5f5f7;          /* light text on dark */
+    --ink-dark:#1d1d1f;     /* dark text on light */
+    --gray:#86868b;         /* secondary text */
+    --paper:#ffffff;
+    --paper-2:#f5f5f7;      /* light section bg */
+    --blue:#00e5ff;         /* OptiTune cyan-blue */
+    --blue-deep:#0a84ff;    /* link blue */
+    --purple:#7c3aed;       /* secondary accent (used sparingly) */
+    --radius:22px;
+    --maxw:1080px;
+    --nav-h:48px;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink-dark);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.4;
+  }
+  a{color:var(--blue-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:100;height:var(--nav-h);
+    background:rgba(0,0,0,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{max-width:var(--maxw);margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:18px;letter-spacing:.2px}
+  .brand img{width:26px;height:26px;border-radius:7px;display:block}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:rgba(245,245,247,.85);font-size:13.5px;font-weight:400}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  .nav-cta{background:var(--blue);color:#001014;font-weight:600;font-size:13px;padding:6px 15px;border-radius:980px}
+  .nav-cta:hover{filter:brightness(1.08);text-decoration:none}
+  @media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(0,229,255,.18),transparent 60%),
+               radial-gradient(900px 500px at 80% 10%,rgba(124,58,237,.16),transparent 55%),
+               var(--black);
+    color:var(--ink);text-align:center;padding:96px 22px 0;overflow:hidden;
+  }
+  .hero h1{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+  .hero .sub{font-size:clamp(19px,2.6vw,28px);color:#c7c7cc;margin-top:18px;font-weight:400;max-width:760px;margin-left:auto;margin-right:auto}
+  .hero .cta-row{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;font-size:16px;font-weight:500;padding:12px 26px;border-radius:980px;transition:all .18s ease}
+  .btn-primary{background:var(--blue);color:#001014}
+  .btn-primary:hover{filter:brightness(1.08);text-decoration:none;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--blue);border:1px solid rgba(0,229,255,.4)}
+  .btn-ghost:hover{background:rgba(0,229,255,.08);text-decoration:none}
+  .hero .price-note{margin-top:16px;font-size:13px;color:var(--gray)}
+  .hero-shot{
+    max-width:980px;margin:54px auto 0;border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 40px 120px rgba(0,229,255,.18),0 10px 40px rgba(0,0,0,.6);
+    overflow:hidden;transform:translateY(0)
+  }
+  .hero-shot img{width:100%}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:110px 22px}
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .eyebrow{color:var(--blue-deep);font-weight:600;font-size:15px;letter-spacing:.02em;text-transform:none}
+  .light .eyebrow{color:var(--blue-deep)}
+  h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;letter-spacing:-.015em;line-height:1.08;margin-top:8px}
+  .lead{font-size:clamp(18px,2vw,22px);color:var(--gray);margin-top:18px;max-width:680px}
+  .dark{background:var(--black);color:var(--ink)}
+  .dark h2{color:var(--ink)}
+  .dark .lead{color:#a1a1a6}
+  .center{text-align:center}
+  .center .lead{margin-left:auto;margin-right:auto}
+
+  /* ---------- ALTERNATING FEATURE ROWS ---------- */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:var(--maxw);margin:0 auto}
+  .feature + .feature{margin-top:120px}
+  .feature.reverse .ftext{order:2}
+  .feature .fimg img{
+    width:100%;border-radius:18px;border:1px solid rgba(0,0,0,.08);
+    box-shadow:0 30px 70px rgba(0,0,0,.14)
+  }
+  .dark .feature .fimg img{border-color:rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,229,255,.12)}
+  .feature h3{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  .feature p{font-size:18px;color:var(--gray);margin-top:16px}
+  .dark .feature p{color:#a1a1a6}
+  .feature ul{margin-top:18px;list-style:none}
+  .feature li{font-size:16px;color:var(--gray);padding:7px 0 7px 26px;position:relative}
+  .dark .feature li{color:#c7c7cc}
+  .feature li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+  @media(max-width:820px){
+    .feature{grid-template-columns:1fr;gap:30px}
+    .feature.reverse .ftext{order:0}
+  }
+
+  /* ---------- FEATURE GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+  .card{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;padding:16px 16px 24px;transition:transform .18s ease,border-color .18s ease;overflow:hidden
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.35)}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;
+    border-radius:12px;border:1px solid rgba(255,255,255,.1);margin-bottom:16px;display:block;background:#0a0a0a}
+  .card .ico{font-size:22px;margin-right:8px}
+  .card h4{font-size:18px;font-weight:600;color:var(--ink);padding:0 8px}
+  .card p{font-size:14.5px;color:#a1a1a6;margin-top:8px;line-height:1.5;padding:0 8px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+  /* ---------- HONESTY BANDS ---------- */
+  .honest{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:48px}
+  .honest .col{border-radius:18px;padding:32px}
+  .honest .yes{background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.25)}
+  .honest .no{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+  .honest h4{font-size:20px;font-weight:600;color:var(--ink);margin-bottom:14px}
+  .honest ul{list-style:none}
+  .honest li{font-size:15.5px;color:#c7c7cc;padding:8px 0 8px 28px;position:relative;line-height:1.5}
+  .honest .yes li::before{content:"\2713";position:absolute;left:0;color:var(--blue);font-weight:700}
+  .honest .no li::before{content:"\2715";position:absolute;left:0;color:#ff6b6b;font-weight:700}
+  @media(max-width:820px){.honest{grid-template-columns:1fr}}
+
+  /* ---------- DOWNLOAD ---------- */
+  .download{background:radial-gradient(900px 500px at 50% 120%,rgba(0,229,255,.16),transparent 60%),var(--black);text-align:center}
+  .download .verify{margin-top:34px;max-width:640px;margin-left:auto;margin-right:auto;text-align:left;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px}
+  .download .verify h4{color:var(--ink);font-size:16px;margin-bottom:10px}
+  .download .verify p{color:#a1a1a6;font-size:14px;line-height:1.6}
+  .download code{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);color:var(--blue);
+    padding:2px 7px;border-radius:6px;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  .download .codeblock{display:block;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;padding:14px 16px;margin-top:12px;color:var(--blue);overflow-x:auto;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+
+  /* ---------- PRICING ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+  .tier{background:var(--paper);border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:28px 22px;text-align:left;transition:transform .18s ease,box-shadow .18s ease}
+  .tier:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+  .tier.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .tier .tname{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray)}
+  .tier .tprice{font-size:30px;font-weight:700;margin:10px 0 4px;color:var(--ink-dark)}
+  .tier .tper{font-size:13px;color:var(--gray)}
+  .tier ul{list-style:none;margin-top:18px}
+  .tier li{font-size:14px;color:#515154;padding:6px 0 6px 22px;position:relative}
+  .tier li::before{content:"\2713";position:absolute;left:0;color:var(--blue-deep);font-weight:700}
+  @media(max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.tiers{grid-template-columns:1fr}}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#000;color:#86868b;font-size:13px;padding:40px 22px;border-top:1px solid rgba(255,255,255,.08)}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
+  .foot-inner a{color:#a1a1a6}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="OptiTune PC logo" /> OptiTune PC</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#honesty">Why it's different</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download" class="nav-cta">Download</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <img src="assets/logo.png" alt="OptiTune PC" style="width:84px;height:84px;border-radius:20px;margin:0 auto 22px;box-shadow:0 12px 40px rgba(0,229,255,.35)" />
+  <h1>Tune your PC.<br/>Honestly.</h1>
+  <p class="sub">Real temperature monitoring, AI learning, genuine performance boost — every change verified by reading it back. No placebo toggles. No fake FPS claims.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#download">Download for Windows</a>
+    <a class="btn btn-ghost" href="#features">See what it does ›</a>
+  </div>
+  <p class="price-note">Free tier available · Windows 10/11 64-bit</p>
+  <div class="hero-shot">
+    <img src="assets/shots/dashboard.png" alt="OptiTune PC dashboard showing real CPU, RAM and temperature telemetry" loading="eager" />
+  </div>
+</header>
+
+<!-- INTRO / HONEST POSITIONING (dark) -->
+<section class="dark center" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Built on trust</p>
+    <h2>Optimisation you can actually verify.</h2>
+    <p class="lead">OptiTune exposes the safe, reversible settings Windows already provides — then reads the registry, WMI, power-scheme or API value back to confirm it really changed. If a tweak can't be verified, OptiTune tells you. It never pretends.</p>
+  </div>
+</section>
+
+<!-- FEATURE ROWS (dark) -->
+<section class="dark" id="features" style="padding-top:40px">
+  <div class="feature">
+    <div class="ftext">
+      <p class="eyebrow">Thermals</p>
+      <h3>Watch your real temperatures.</h3>
+      <p>Live CPU and GPU temperatures from trusted sensor providers — with honest alerts before your PC ever gets too hot.</p>
+      <ul>
+        <li>Real CPU/GPU temps via HWiNFO64 or LibreHardwareMonitor</li>
+        <li>Custom warning thresholds with desktop alerts</li>
+        <li>Gaming-session peak-temperature reports</li>
+        <li>Honest "sensor unavailable" — never a fake number</li>
+      </ul>
+    </div>
+    <div class="fimg"><img src="assets/shots/tempalerts.png" alt="OptiTune temperature alerts page" loading="lazy" /></div>
+  </div>
+
+  <div class="feature reverse">
+    <div class="ftext">
+      <p class="eyebrow">AI</p>
+      <h3>AI learning that adapts to your rig.</h3>
+      <p>OptiTune learns from your hardware and how you play — locally, on your machine — and recommends safe, real optimisations. No cloud AI, no data harvesting.</p>
+      <ul>
+        <li>Per-game profiles and learned recommendations</li>
+        <li>AI Optimize applies only readback-verified actions</li>
+        <li>Skips anything it can't do safely, and says why</li>
+        <li>Everything stays local to your Windows account</li>
+      </ul>
+    </div>
+    <div class="fimg"><img src="assets/shots/game.png" alt="OptiTune Game Optimizer with AI recommendations" loading="lazy" /></div>
+  </div>
+
+  <div class="feature">
+    <div class="ftext">
+      <p class="eyebrow">Performance</p>
+      <h3>Boost performance — the real way.</h3>
+      <p>Free up CPU and memory, calm background processes, and apply real Windows power-plan and tuning settings, each confirmed by readback.</p>
+      <ul>
+        <li>Real per-process CPU% and one-click Game Boost</li>
+        <li>Power-plan + per-tweak control, verified after applying</li>
+        <li>Protected-process guard — never kills critical Windows tasks</li>
+        <li>Anti-cheat aware: prompts before touching protected games</li>
+      </ul>
+    </div>
+    <div class="fimg"><img src="assets/shots/processes.png" alt="OptiTune Process Manager with real CPU usage" loading="lazy" /></div>
+  </div>
+
+  <div class="feature reverse">
+    <div class="ftext">
+      <p class="eyebrow">Benchmarking</p>
+      <h3>Measure the difference.</h3>
+      <p>Run real local CPU, GPU, RAM and network benchmarks — clearly labelled, no inflated marketing scores.</p>
+      <ul>
+        <li>Synthetic CPU / GPU / RAM / SSD / network tests</li>
+        <li>Transparent methodology and honest limitations</li>
+        <li>Before-and-after comparison</li>
+      </ul>
+    </div>
+    <div class="fimg"><img src="assets/shots/benchmarks.png" alt="OptiTune benchmarking page" loading="lazy" /></div>
+  </div>
+
+  <div class="feature">
+    <div class="ftext">
+      <p class="eyebrow">Safety net</p>
+      <h3>Back up before you tune.</h3>
+      <p>Real System Restore points, file backups and full system images — with explicit confirmation before anything destructive.</p>
+      <ul>
+        <li>One-click System Restore points</li>
+        <li>Robocopy file backup with honest results</li>
+        <li>Full system image via Windows Backup (wbadmin)</li>
+        <li>Every paid action is reversible</li>
+      </ul>
+    </div>
+    <div class="fimg"><img src="assets/shots/backup.png" alt="OptiTune System Backup page" loading="lazy" /></div>
+  </div>
+</section>
+
+<!-- FEATURE GRID (dark) -->
+<section class="dark center" style="padding-top:30px">
+  <div class="wrap">
+    <p class="eyebrow">And much more</p>
+    <h2>Everything your PC needs, in one app.</h2>
+    <div class="grid" style="text-align:left">
+      <div class="card"><img src="assets/shots/tempalerts.png" alt="Temp Alerts page" loading="lazy" /><h4><span class="ico">🌡️</span>Temp Alerts</h4><p>Threshold alerts driven only by real sensor values.</p></div>
+      <div class="card"><img src="assets/shots/game.png" alt="Game Optimizer with AI" loading="lazy" /><h4><span class="ico">🧠</span>AI Optimize</h4><p>Local, history-aware tuning that only applies safe, verified actions.</p></div>
+      <div class="card"><img src="assets/shots/processes.png" alt="Process Manager" loading="lazy" /><h4><span class="ico">⚙️</span>Process Manager</h4><p>Real per-process CPU% with a protected-process guard.</p></div>
+      <div class="card"><img src="assets/shots/gpu.png" alt="GPU page" loading="lazy" /><h4><span class="ico">🎛️</span>GPU Tuning</h4><p>Real, readback-verified GPU control where Windows allows.</p></div>
+      <div class="card"><img src="assets/shots/cpu.png" alt="CPU page" loading="lazy" /><h4><span class="ico">⚡</span>CPU Control</h4><p>Power-plan and CPU tuning, each confirmed by readback.</p></div>
+      <div class="card"><img src="assets/shots/drivers.png" alt="Drivers page" loading="lazy" /><h4><span class="ico">🔌</span>Driver Manager</h4><p>Real driver inventory and official Windows Update installs.</p></div>
+      <div class="card"><img src="assets/shots/network.png" alt="Network page" loading="lazy" /><h4><span class="ico">🌐</span>Network</h4><p>Real ICMP ping, latency and honest bufferbloat estimates.</p></div>
+      <div class="card"><img src="assets/shots/scheduler.png" alt="Auto-Scheduler page" loading="lazy" /><h4><span class="ico">⏱️</span>Auto-Scheduler</h4><p>Schedule real maintenance tasks — runs while OptiTune is open.</p></div>
+      <div class="card"><img src="assets/shots/audio.png" alt="Audio page" loading="lazy" /><h4><span class="ico">🔊</span>Audio</h4><p>Real device info and master-volume control via WASAPI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONESTY (dark) -->
+<section class="dark" id="honesty">
+  <div class="wrap center">
+    <p class="eyebrow">No nonsense</p>
+    <h2>What OptiTune does — and doesn't.</h2>
+  </div>
+  <div class="wrap">
+    <div class="honest">
+      <div class="col yes">
+        <h4>OptiTune does</h4>
+        <ul>
+          <li>Read real CPU/GPU temps from trusted providers</li>
+          <li>Verify every system change by reading it back</li>
+          <li>Make real, reversible Windows tweaks</li>
+          <li>Run real local benchmarks with honest scores</li>
+          <li>Create restore points before destructive actions</li>
+          <li>Keep your learning data on your machine</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h4>OptiTune does not</h4>
+        <ul>
+          <li>Bundle a kernel-mode driver (security &amp; anti-cheat risk)</li>
+          <li>Bypass anti-cheat or tamper with protected games silently</li>
+          <li>Make fake "boost FPS by 200%" claims</li>
+          <li>Harvest your data or run cloud AI on it</li>
+          <li>Hide what a control actually did</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING (light) -->
+<section class="light center" id="pricing" style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="eyebrow">Simple pricing</p>
+    <h2>Start free. Upgrade when you want.</h2>
+    <p class="lead" style="margin:18px auto 0">Lifetime is a one-time payment — it never auto-renews.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tname">Free</div>
+        <div class="tprice">£0</div>
+        <div class="tper">forever</div>
+        <ul>
+          <li>Dashboard &amp; System Info</li>
+          <li>Storage, Power, Windows tweaks</li>
+          <li>Display Manager &amp; System Backup</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tname">Pro</div>
+        <div class="tprice">£4.99<span style="font-size:14px;color:var(--gray)">/mo</span></div>
+        <div class="tper">or £49.99 / year</div>
+        <ul>
+          <li>CPU &amp; RAM tuning</li>
+          <li>Disk Cleanup &amp; Drivers</li>
+          <li>Temp Alerts &amp; Peripherals</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <div class="tname">Expert</div>
+        <div class="tprice">£9.99<span style="font-size:14px;color:var(--gray)">/mo</span></div>
+        <div class="tper">or £99.99 / year</div>
+        <ul>
+          <li>GPU &amp; Game Optimizer</li>
+          <li>AI Optimize, Overlay, Network</li>
+          <li>Process Manager, Benchmarks, Scheduler</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tname">Lifetime</div>
+        <div class="tprice">£199</div>
+        <div class="tper">one-time · no auto-renew</div>
+        <ul>
+          <li>Everything in Expert</li>
+          <li>Lifetime updates</li>
+          <li>No expiry</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD (dark) -->
+<section class="download" id="download">
+  <div class="wrap center">
+    <p class="eyebrow">Get OptiTune PC</p>
+    <h2 style="color:var(--ink)">Download the latest release.</h2>
+    <p class="lead" style="margin:18px auto 28px;color:#a1a1a6">Official builds are published on GitHub. Always download from there.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-primary" href="https://github.com/Net-A-Work/OptiTunePC/releases/tag/v1.8.7" target="_blank" rel="noopener">Download v1.8.7 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Net-A-Work/OptiTunePC" target="_blank" rel="noopener">View repository ↗</a>
+    </div>
+    <div class="verify">
+      <h4>Verify your download</h4>
+      <p>Confirm the installer's SHA-256 against <code>SHA256SUMS.txt</code> in the repository before running it:</p>
+      <code class="codeblock">Get-FileHash .\OptiTune-PC-Setup-1.8.7.exe -Algorithm SHA256</code>
+      <p style="margin-top:14px"><strong style="color:#c7c7cc">SmartScreen note:</strong> until our code-signing certificate is live, Windows SmartScreen may say "Windows protected your PC." Click <em>More info → Run anyway</em> only if the hash matches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>© 2025 Net-A-Work Ltd · OptiTune PC · United Kingdom</div>
+    <div class="foot-links">
+      <a href="https://github.com/Net-A-Work/OptiTunePC" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/A6sBEMZS" target="_blank" rel="noopener">Discord</a>
+      <a href="mailto:support@optitunepc.com">Support</a>
+      <a href="https://github.com/Net-A-Work/OptiTunePC/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://github.com/Net-A-Work/OptiTunePC/blob/main/EULA.md" target="_blank" rel="noopener">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
